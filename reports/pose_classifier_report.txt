@@ -1,0 +1,18 @@
+Pose Classifier Accuracy: 77.02%
+
+                      precision    recall  f1-score   support
+
+          Anantasana     0.4803    0.5214    0.5000       234
+Ardhakati Chakrasana     0.8901    0.8757    0.8828       185
+        Bhujangasana     0.9304    0.9596    0.9448       223
+     Kati Chakrasana     0.8172    0.6972    0.7525       109
+        Marjariasana     0.9679    0.9467    0.9572       319
+         Parvatasana     0.9071    0.9777    0.9411       539
+        Sarvangasana     0.1308    0.1214    0.1259       140
+            Tadasana     0.8734    0.9373    0.9042       287
+           Vajrasana     1.0000    0.0667    0.1250        30
+     Viparita Karani     0.1008    0.0828    0.0909       145
+
+            accuracy                         0.7702      2211
+           macro avg     0.7098    0.6187    0.6224      2211
+        weighted avg     0.7621    0.7702    0.7597      2211

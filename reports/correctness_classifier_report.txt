@@ -1,0 +1,24 @@
+Overall Correctness Accuracy: 83.90%
+
+Per-Pose Correctness Evaluation:
+                pose  test_samples  right_samples  wrong_samples  accuracy (%)  macro_f1 (%)
+          Anantasana           234            127            107         79.49         79.48
+Ardhakati Chakrasana           185            101             84         74.05         72.26
+        Bhujangasana           224            129             95         86.61         85.90
+     Kati Chakrasana           109             64             45         72.48         71.19
+        Marjariasana           319            169            150         74.29         74.11
+         Parvatasana           539            271            268         85.34         85.34
+        Sarvangasana           140             69             71         97.86         97.86
+            Tadasana           287            143            144         91.99         91.99
+           Vajrasana            30             13             17         76.67         76.43
+     Viparita Karani           144             73             71         95.83         95.83
+
+Full Classification Report:
+              precision    recall  f1-score   support
+
+       Wrong     0.8501    0.8032    0.8260      1052
+       Right     0.8299    0.8714    0.8502      1159
+
+    accuracy                         0.8390      2211
+   macro avg     0.8400    0.8373    0.8381      2211
+weighted avg     0.8395    0.8390    0.8387      2211

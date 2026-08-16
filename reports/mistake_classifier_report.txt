@@ -1,0 +1,21 @@
+Mistake Classifier Accuracy: 72.88%
+
+                 precision    recall  f1-score   support
+
+          Ankle     0.0000    0.0000    0.0000         6
+ Back (Bending)     0.0000    0.0000    0.0000         8
+Back (Overbend)     0.0000    0.0000    0.0000         8
+  Back And Head     0.0000    0.0000    0.0000        10
+           Hand     0.9615    0.7426    0.8380       101
+   Hand And Leg     0.8045    0.9359    0.8652       343
+  Hand And Neck     0.5714    0.3226    0.4124        62
+           Head     0.4000    0.2143    0.2791        28
+           Knee     0.7761    0.7536    0.7647        69
+            Leg     0.6689    0.7396    0.7025       265
+           Neck     0.7959    0.8571    0.8254        91
+           Palm     0.7619    0.6667    0.7111        24
+       Standing     0.0625    0.0556    0.0588        36
+
+       accuracy                         0.7288      1051
+      macro avg     0.4464    0.4068    0.4198      1051
+   weighted avg     0.7074    0.7288    0.7117      1051

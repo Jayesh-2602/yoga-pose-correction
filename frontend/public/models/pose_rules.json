@@ -1,0 +1,1452 @@
+{
+  "Anantasana": {
+    "sample_count": 636,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 118.3,
+        "std": 55.7,
+        "target_min": 23.6,
+        "target_max": 180.0,
+        "optimal_range": [
+          28.6,
+          175.3
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 122.4,
+        "std": 53.7,
+        "target_min": 29.1,
+        "target_max": 179.9,
+        "optimal_range": [
+          34.1,
+          174.9
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 74.0,
+        "std": 56.7,
+        "target_min": 2.9,
+        "target_max": 172.7,
+        "optimal_range": [
+          7.9,
+          167.7
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 74.5,
+        "std": 54.5,
+        "target_min": 5.2,
+        "target_max": 171.9,
+        "optimal_range": [
+          10.2,
+          166.9
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 136.6,
+        "std": 43.7,
+        "target_min": 67.4,
+        "target_max": 180.0,
+        "optimal_range": [
+          72.4,
+          175.8
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 137.9,
+        "std": 43.0,
+        "target_min": 68.8,
+        "target_max": 180.0,
+        "optimal_range": [
+          73.8,
+          176.1
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 149.8,
+        "std": 36.6,
+        "target_min": 101.1,
+        "target_max": 180.0,
+        "optimal_range": [
+          106.1,
+          178.5
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 148.9,
+        "std": 38.4,
+        "target_min": 90.5,
+        "target_max": 180.0,
+        "optimal_range": [
+          95.5,
+          178.6
+        ]
+      },
+      "neck_angle": {
+        "mean": 134.9,
+        "std": 38.2,
+        "target_min": 75.6,
+        "target_max": 177.7,
+        "optimal_range": [
+          80.6,
+          172.7
+        ]
+      },
+      "spine_tilt": {
+        "mean": 61.9,
+        "std": 27.1,
+        "target_min": 8.6,
+        "target_max": 92.7,
+        "optimal_range": [
+          13.6,
+          87.7
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 44.4,
+        "std": 47.9,
+        "target_min": 0.0,
+        "target_max": 127.4,
+        "optimal_range": [
+          2.5,
+          122.4
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 37.7,
+        "std": 42.1,
+        "target_min": 0.0,
+        "target_max": 115.2,
+        "optimal_range": [
+          2.6,
+          110.2
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 21.0,
+        "std": 26.8,
+        "target_min": 0.0,
+        "target_max": 68.5,
+        "optimal_range": [
+          1.3,
+          63.5
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 16.4,
+        "std": 21.8,
+        "target_min": 0.0,
+        "target_max": 46.2,
+        "optimal_range": [
+          0.8,
+          41.2
+        ]
+      }
+    }
+  },
+  "Ardhakati Chakrasana": {
+    "sample_count": 507,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 143.5,
+        "std": 44.9,
+        "target_min": 57.2,
+        "target_max": 180.0,
+        "optimal_range": [
+          62.2,
+          176.9
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 146.0,
+        "std": 40.6,
+        "target_min": 77.8,
+        "target_max": 180.0,
+        "optimal_range": [
+          82.8,
+          177.3
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 98.7,
+        "std": 48.0,
+        "target_min": 27.4,
+        "target_max": 167.0,
+        "optimal_range": [
+          32.4,
+          162.0
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 103.0,
+        "std": 47.2,
+        "target_min": 32.8,
+        "target_max": 168.7,
+        "optimal_range": [
+          37.8,
+          163.7
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 144.6,
+        "std": 33.1,
+        "target_min": 89.3,
+        "target_max": 180.0,
+        "optimal_range": [
+          94.3,
+          176.2
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 144.6,
+        "std": 32.5,
+        "target_min": 91.8,
+        "target_max": 180.0,
+        "optimal_range": [
+          96.8,
+          175.7
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 150.2,
+        "std": 24.5,
+        "target_min": 112.5,
+        "target_max": 179.7,
+        "optimal_range": [
+          117.5,
+          174.7
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 150.3,
+        "std": 25.2,
+        "target_min": 109.1,
+        "target_max": 180.0,
+        "optimal_range": [
+          114.1,
+          175.7
+        ]
+      },
+      "neck_angle": {
+        "mean": 134.9,
+        "std": 22.3,
+        "target_min": 100.7,
+        "target_max": 171.0,
+        "optimal_range": [
+          105.7,
+          166.0
+        ]
+      },
+      "spine_tilt": {
+        "mean": 18.7,
+        "std": 18.6,
+        "target_min": 0.0,
+        "target_max": 56.0,
+        "optimal_range": [
+          1.8,
+          51.0
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 36.7,
+        "std": 44.6,
+        "target_min": 0.0,
+        "target_max": 124.8,
+        "optimal_range": [
+          2.1,
+          119.8
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 61.0,
+        "std": 47.7,
+        "target_min": 0.9,
+        "target_max": 130.0,
+        "optimal_range": [
+          5.9,
+          125.0
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 14.3,
+        "std": 13.5,
+        "target_min": 0.0,
+        "target_max": 37.6,
+        "optimal_range": [
+          1.7,
+          32.6
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 17.0,
+        "std": 13.9,
+        "target_min": 0.0,
+        "target_max": 41.6,
+        "optimal_range": [
+          2.4,
+          36.6
+        ]
+      }
+    }
+  },
+  "Bhujangasana": {
+    "sample_count": 642,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 133.3,
+        "std": 46.4,
+        "target_min": 44.3,
+        "target_max": 179.4,
+        "optimal_range": [
+          49.3,
+          174.4
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 133.2,
+        "std": 44.8,
+        "target_min": 51.2,
+        "target_max": 178.0,
+        "optimal_range": [
+          56.2,
+          173.0
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 44.1,
+        "std": 31.6,
+        "target_min": 5.9,
+        "target_max": 75.0,
+        "optimal_range": [
+          10.9,
+          70.0
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 46.8,
+        "std": 31.5,
+        "target_min": 10.2,
+        "target_max": 83.3,
+        "optimal_range": [
+          15.2,
+          78.3
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 144.2,
+        "std": 39.3,
+        "target_min": 90.3,
+        "target_max": 180.0,
+        "optimal_range": [
+          95.3,
+          176.5
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 144.6,
+        "std": 36.8,
+        "target_min": 89.9,
+        "target_max": 180.0,
+        "optimal_range": [
+          94.9,
+          177.0
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 144.9,
+        "std": 36.8,
+        "target_min": 95.1,
+        "target_max": 180.0,
+        "optimal_range": [
+          100.1,
+          177.1
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 146.5,
+        "std": 36.4,
+        "target_min": 89.3,
+        "target_max": 180.0,
+        "optimal_range": [
+          94.3,
+          177.1
+        ]
+      },
+      "neck_angle": {
+        "mean": 135.1,
+        "std": 41.1,
+        "target_min": 66.3,
+        "target_max": 180.0,
+        "optimal_range": [
+          71.3,
+          176.0
+        ]
+      },
+      "spine_tilt": {
+        "mean": 47.9,
+        "std": 28.3,
+        "target_min": 0.4,
+        "target_max": 89.5,
+        "optimal_range": [
+          5.4,
+          84.5
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 29.6,
+        "std": 32.9,
+        "target_min": 0.0,
+        "target_max": 86.6,
+        "optimal_range": [
+          2.9,
+          81.6
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 17.6,
+        "std": 20.7,
+        "target_min": 0.0,
+        "target_max": 44.8,
+        "optimal_range": [
+          2.2,
+          39.8
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 14.6,
+        "std": 14.9,
+        "target_min": 0.0,
+        "target_max": 33.8,
+        "optimal_range": [
+          1.9,
+          28.8
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 16.5,
+        "std": 18.6,
+        "target_min": 0.0,
+        "target_max": 43.3,
+        "optimal_range": [
+          2.0,
+          38.3
+        ]
+      }
+    }
+  },
+  "Kati Chakrasana": {
+    "sample_count": 320,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 133.6,
+        "std": 55.7,
+        "target_min": 16.4,
+        "target_max": 180.0,
+        "optimal_range": [
+          21.4,
+          177.4
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 131.9,
+        "std": 57.7,
+        "target_min": 12.0,
+        "target_max": 180.0,
+        "optimal_range": [
+          17.0,
+          177.2
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 73.1,
+        "std": 33.9,
+        "target_min": 14.7,
+        "target_max": 114.3,
+        "optimal_range": [
+          19.7,
+          109.3
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 76.1,
+        "std": 32.0,
+        "target_min": 25.0,
+        "target_max": 115.3,
+        "optimal_range": [
+          30.0,
+          110.3
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 144.7,
+        "std": 24.5,
+        "target_min": 105.6,
+        "target_max": 179.1,
+        "optimal_range": [
+          110.6,
+          174.1
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 147.9,
+        "std": 23.4,
+        "target_min": 106.7,
+        "target_max": 180.0,
+        "optimal_range": [
+          111.7,
+          175.5
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 148.8,
+        "std": 21.9,
+        "target_min": 114.3,
+        "target_max": 179.7,
+        "optimal_range": [
+          119.3,
+          174.7
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 150.2,
+        "std": 22.1,
+        "target_min": 113.9,
+        "target_max": 180.0,
+        "optimal_range": [
+          118.9,
+          175.6
+        ]
+      },
+      "neck_angle": {
+        "mean": 144.7,
+        "std": 21.6,
+        "target_min": 112.4,
+        "target_max": 179.5,
+        "optimal_range": [
+          117.4,
+          174.5
+        ]
+      },
+      "spine_tilt": {
+        "mean": 9.2,
+        "std": 7.6,
+        "target_min": 0.0,
+        "target_max": 25.8,
+        "optimal_range": [
+          1.2,
+          20.8
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 59.1,
+        "std": 62.2,
+        "target_min": 0.0,
+        "target_max": 166.4,
+        "optimal_range": [
+          2.5,
+          161.4
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 24.4,
+        "std": 22.2,
+        "target_min": 0.0,
+        "target_max": 61.1,
+        "optimal_range": [
+          3.7,
+          56.1
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 20.8,
+        "std": 17.6,
+        "target_min": 0.0,
+        "target_max": 53.2,
+        "optimal_range": [
+          2.7,
+          48.2
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 18.8,
+        "std": 14.9,
+        "target_min": 0.0,
+        "target_max": 46.5,
+        "optimal_range": [
+          2.8,
+          41.5
+        ]
+      }
+    }
+  },
+  "Marjariasana": {
+    "sample_count": 845,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 124.9,
+        "std": 38.7,
+        "target_min": 68.2,
+        "target_max": 172.0,
+        "optimal_range": [
+          73.2,
+          167.0
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 123.1,
+        "std": 39.4,
+        "target_min": 65.1,
+        "target_max": 173.7,
+        "optimal_range": [
+          70.1,
+          168.7
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 89.3,
+        "std": 41.2,
+        "target_min": 27.5,
+        "target_max": 154.9,
+        "optimal_range": [
+          32.5,
+          149.9
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 90.5,
+        "std": 39.5,
+        "target_min": 38.9,
+        "target_max": 154.7,
+        "optimal_range": [
+          43.9,
+          149.7
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 112.4,
+        "std": 44.3,
+        "target_min": 36.5,
+        "target_max": 172.1,
+        "optimal_range": [
+          41.5,
+          167.1
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 111.2,
+        "std": 44.6,
+        "target_min": 34.8,
+        "target_max": 171.6,
+        "optimal_range": [
+          39.8,
+          166.6
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 115.3,
+        "std": 39.5,
+        "target_min": 59.8,
+        "target_max": 172.7,
+        "optimal_range": [
+          64.8,
+          167.7
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 114.3,
+        "std": 38.0,
+        "target_min": 60.7,
+        "target_max": 170.6,
+        "optimal_range": [
+          65.7,
+          165.6
+        ]
+      },
+      "neck_angle": {
+        "mean": 144.7,
+        "std": 32.8,
+        "target_min": 98.5,
+        "target_max": 178.8,
+        "optimal_range": [
+          103.5,
+          173.8
+        ]
+      },
+      "spine_tilt": {
+        "mean": 67.7,
+        "std": 23.2,
+        "target_min": 22.2,
+        "target_max": 92.3,
+        "optimal_range": [
+          27.2,
+          87.3
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 32.6,
+        "std": 30.0,
+        "target_min": 0.0,
+        "target_max": 72.6,
+        "optimal_range": [
+          3.8,
+          67.6
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 34.4,
+        "std": 32.1,
+        "target_min": 0.0,
+        "target_max": 87.7,
+        "optimal_range": [
+          3.0,
+          82.7
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 24.9,
+        "std": 21.4,
+        "target_min": 0.0,
+        "target_max": 57.1,
+        "optimal_range": [
+          3.8,
+          52.1
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 26.3,
+        "std": 22.9,
+        "target_min": 0.0,
+        "target_max": 60.1,
+        "optimal_range": [
+          3.6,
+          55.1
+        ]
+      }
+    }
+  },
+  "Parvatasana": {
+    "sample_count": 1354,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 127.5,
+        "std": 47.9,
+        "target_min": 48.6,
+        "target_max": 180.0,
+        "optimal_range": [
+          53.6,
+          177.3
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 124.4,
+        "std": 53.9,
+        "target_min": 31.3,
+        "target_max": 180.0,
+        "optimal_range": [
+          36.3,
+          177.6
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 82.5,
+        "std": 46.7,
+        "target_min": 15.4,
+        "target_max": 159.7,
+        "optimal_range": [
+          20.4,
+          154.7
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 85.9,
+        "std": 45.0,
+        "target_min": 18.5,
+        "target_max": 156.7,
+        "optimal_range": [
+          23.5,
+          151.7
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 81.8,
+        "std": 50.7,
+        "target_min": 7.4,
+        "target_max": 151.1,
+        "optimal_range": [
+          12.4,
+          146.1
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 77.6,
+        "std": 46.9,
+        "target_min": 8.6,
+        "target_max": 142.6,
+        "optimal_range": [
+          13.6,
+          137.6
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 79.3,
+        "std": 62.6,
+        "target_min": 2.6,
+        "target_max": 173.7,
+        "optimal_range": [
+          7.6,
+          168.7
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 76.6,
+        "std": 62.2,
+        "target_min": 2.4,
+        "target_max": 172.1,
+        "optimal_range": [
+          7.4,
+          167.1
+        ]
+      },
+      "neck_angle": {
+        "mean": 134.0,
+        "std": 28.2,
+        "target_min": 91.3,
+        "target_max": 176.2,
+        "optimal_range": [
+          96.3,
+          171.2
+        ]
+      },
+      "spine_tilt": {
+        "mean": 19.6,
+        "std": 19.0,
+        "target_min": 0.0,
+        "target_max": 52.5,
+        "optimal_range": [
+          2.4,
+          47.5
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 35.0,
+        "std": 38.0,
+        "target_min": 0.0,
+        "target_max": 98.4,
+        "optimal_range": [
+          1.8,
+          93.4
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 27.3,
+        "std": 27.9,
+        "target_min": 0.0,
+        "target_max": 68.6,
+        "optimal_range": [
+          3.4,
+          63.6
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 21.5,
+        "std": 17.2,
+        "target_min": 0.0,
+        "target_max": 50.8,
+        "optimal_range": [
+          3.5,
+          45.8
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 22.1,
+        "std": 27.6,
+        "target_min": 0.0,
+        "target_max": 59.4,
+        "optimal_range": [
+          2.1,
+          54.4
+        ]
+      }
+    }
+  },
+  "Sarvangasana": {
+    "sample_count": 345,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 115.7,
+        "std": 54.9,
+        "target_min": 10.6,
+        "target_max": 179.2,
+        "optimal_range": [
+          15.6,
+          174.2
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 120.4,
+        "std": 51.8,
+        "target_min": 23.6,
+        "target_max": 177.1,
+        "optimal_range": [
+          28.6,
+          172.1
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 55.8,
+        "std": 40.2,
+        "target_min": 1.7,
+        "target_max": 109.4,
+        "optimal_range": [
+          6.7,
+          104.4
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 55.0,
+        "std": 40.3,
+        "target_min": 1.5,
+        "target_max": 113.7,
+        "optimal_range": [
+          6.5,
+          108.7
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 142.1,
+        "std": 41.8,
+        "target_min": 68.6,
+        "target_max": 180.0,
+        "optimal_range": [
+          73.6,
+          176.3
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 140.9,
+        "std": 42.8,
+        "target_min": 67.3,
+        "target_max": 180.0,
+        "optimal_range": [
+          72.3,
+          175.9
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 146.9,
+        "std": 41.8,
+        "target_min": 79.6,
+        "target_max": 180.0,
+        "optimal_range": [
+          84.6,
+          178.5
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 146.3,
+        "std": 45.0,
+        "target_min": 65.4,
+        "target_max": 180.0,
+        "optimal_range": [
+          70.4,
+          178.6
+        ]
+      },
+      "neck_angle": {
+        "mean": 123.5,
+        "std": 41.3,
+        "target_min": 51.3,
+        "target_max": 174.4,
+        "optimal_range": [
+          56.3,
+          169.4
+        ]
+      },
+      "spine_tilt": {
+        "mean": 49.1,
+        "std": 29.4,
+        "target_min": 0.0,
+        "target_max": 90.6,
+        "optimal_range": [
+          4.6,
+          85.6
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 40.1,
+        "std": 46.3,
+        "target_min": 0.0,
+        "target_max": 123.3,
+        "optimal_range": [
+          2.7,
+          118.3
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 23.6,
+        "std": 25.3,
+        "target_min": 0.0,
+        "target_max": 63.3,
+        "optimal_range": [
+          2.2,
+          58.3
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 15.3,
+        "std": 17.9,
+        "target_min": 0.0,
+        "target_max": 43.4,
+        "optimal_range": [
+          1.1,
+          38.4
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 15.3,
+        "std": 21.6,
+        "target_min": 0.0,
+        "target_max": 43.8,
+        "optimal_range": [
+          0.7,
+          38.8
+        ]
+      }
+    }
+  },
+  "Tadasana": {
+    "sample_count": 716,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 132.2,
+        "std": 39.0,
+        "target_min": 76.5,
+        "target_max": 178.5,
+        "optimal_range": [
+          81.5,
+          173.5
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 134.0,
+        "std": 39.7,
+        "target_min": 72.9,
+        "target_max": 178.8,
+        "optimal_range": [
+          77.9,
+          173.8
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 77.1,
+        "std": 51.8,
+        "target_min": 19.8,
+        "target_max": 171.0,
+        "optimal_range": [
+          24.8,
+          166.0
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 75.8,
+        "std": 52.7,
+        "target_min": 12.8,
+        "target_max": 169.0,
+        "optimal_range": [
+          17.8,
+          164.0
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 153.1,
+        "std": 31.9,
+        "target_min": 105.8,
+        "target_max": 180.0,
+        "optimal_range": [
+          110.8,
+          177.7
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 151.2,
+        "std": 32.2,
+        "target_min": 109.2,
+        "target_max": 180.0,
+        "optimal_range": [
+          114.2,
+          177.5
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 142.1,
+        "std": 35.6,
+        "target_min": 92.9,
+        "target_max": 179.1,
+        "optimal_range": [
+          97.9,
+          174.1
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 136.5,
+        "std": 37.8,
+        "target_min": 78.1,
+        "target_max": 178.5,
+        "optimal_range": [
+          83.1,
+          173.5
+        ]
+      },
+      "neck_angle": {
+        "mean": 136.2,
+        "std": 25.2,
+        "target_min": 99.1,
+        "target_max": 176.8,
+        "optimal_range": [
+          104.1,
+          171.8
+        ]
+      },
+      "spine_tilt": {
+        "mean": 9.0,
+        "std": 8.1,
+        "target_min": 0.0,
+        "target_max": 24.1,
+        "optimal_range": [
+          1.0,
+          19.1
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 32.1,
+        "std": 30.5,
+        "target_min": 0.0,
+        "target_max": 75.2,
+        "optimal_range": [
+          3.5,
+          70.2
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 20.5,
+        "std": 22.3,
+        "target_min": 0.0,
+        "target_max": 51.6,
+        "optimal_range": [
+          2.4,
+          46.6
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 13.3,
+        "std": 16.0,
+        "target_min": 0.0,
+        "target_max": 36.7,
+        "optimal_range": [
+          1.4,
+          31.7
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 22.2,
+        "std": 20.6,
+        "target_min": 0.0,
+        "target_max": 53.6,
+        "optimal_range": [
+          2.6,
+          48.6
+        ]
+      }
+    }
+  },
+  "Vajrasana": {
+    "sample_count": 65,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 121.0,
+        "std": 35.8,
+        "target_min": 64.7,
+        "target_max": 168.0,
+        "optimal_range": [
+          69.7,
+          163.0
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 105.2,
+        "std": 44.5,
+        "target_min": 42.2,
+        "target_max": 167.7,
+        "optimal_range": [
+          47.2,
+          162.7
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 54.9,
+        "std": 22.7,
+        "target_min": 20.4,
+        "target_max": 93.8,
+        "optimal_range": [
+          25.4,
+          88.8
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 63.1,
+        "std": 36.6,
+        "target_min": 14.0,
+        "target_max": 109.2,
+        "optimal_range": [
+          19.0,
+          104.2
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 105.7,
+        "std": 45.8,
+        "target_min": 30.2,
+        "target_max": 165.3,
+        "optimal_range": [
+          35.2,
+          160.3
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 103.2,
+        "std": 45.9,
+        "target_min": 31.2,
+        "target_max": 169.9,
+        "optimal_range": [
+          36.2,
+          164.9
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 101.7,
+        "std": 66.2,
+        "target_min": 8.5,
+        "target_max": 180.0,
+        "optimal_range": [
+          13.5,
+          176.0
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 100.5,
+        "std": 63.7,
+        "target_min": 12.7,
+        "target_max": 180.0,
+        "optimal_range": [
+          17.7,
+          175.8
+        ]
+      },
+      "neck_angle": {
+        "mean": 131.8,
+        "std": 33.8,
+        "target_min": 83.6,
+        "target_max": 179.8,
+        "optimal_range": [
+          88.6,
+          174.8
+        ]
+      },
+      "spine_tilt": {
+        "mean": 20.3,
+        "std": 18.3,
+        "target_min": 0.0,
+        "target_max": 45.9,
+        "optimal_range": [
+          2.3,
+          40.9
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 44.0,
+        "std": 37.2,
+        "target_min": 0.0,
+        "target_max": 97.9,
+        "optimal_range": [
+          4.0,
+          92.9
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 29.3,
+        "std": 30.1,
+        "target_min": 0.0,
+        "target_max": 74.9,
+        "optimal_range": [
+          3.4,
+          69.9
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 24.8,
+        "std": 20.9,
+        "target_min": 0.0,
+        "target_max": 60.8,
+        "optimal_range": [
+          2.1,
+          55.8
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 15.8,
+        "std": 21.9,
+        "target_min": 0.0,
+        "target_max": 41.6,
+        "optimal_range": [
+          1.1,
+          36.6
+        ]
+      }
+    }
+  },
+  "Viparita Karani": {
+    "sample_count": 367,
+    "angles": {
+      "left_elbow_angle": {
+        "mean": 123.5,
+        "std": 51.1,
+        "target_min": 20.7,
+        "target_max": 179.4,
+        "optimal_range": [
+          25.7,
+          174.4
+        ]
+      },
+      "right_elbow_angle": {
+        "mean": 124.8,
+        "std": 49.8,
+        "target_min": 23.0,
+        "target_max": 177.7,
+        "optimal_range": [
+          28.0,
+          172.7
+        ]
+      },
+      "left_shoulder_angle": {
+        "mean": 53.0,
+        "std": 40.9,
+        "target_min": 2.4,
+        "target_max": 109.7,
+        "optimal_range": [
+          7.4,
+          104.7
+        ]
+      },
+      "right_shoulder_angle": {
+        "mean": 55.3,
+        "std": 41.2,
+        "target_min": 1.2,
+        "target_max": 117.5,
+        "optimal_range": [
+          6.2,
+          112.5
+        ]
+      },
+      "left_hip_angle": {
+        "mean": 129.6,
+        "std": 52.6,
+        "target_min": 34.3,
+        "target_max": 180.0,
+        "optimal_range": [
+          39.3,
+          176.2
+        ]
+      },
+      "right_hip_angle": {
+        "mean": 129.3,
+        "std": 52.4,
+        "target_min": 34.8,
+        "target_max": 180.0,
+        "optimal_range": [
+          39.8,
+          175.9
+        ]
+      },
+      "left_knee_angle": {
+        "mean": 138.9,
+        "std": 51.1,
+        "target_min": 39.0,
+        "target_max": 180.0,
+        "optimal_range": [
+          44.0,
+          178.4
+        ]
+      },
+      "right_knee_angle": {
+        "mean": 137.2,
+        "std": 53.9,
+        "target_min": 29.7,
+        "target_max": 180.0,
+        "optimal_range": [
+          34.7,
+          178.5
+        ]
+      },
+      "neck_angle": {
+        "mean": 128.8,
+        "std": 41.2,
+        "target_min": 57.2,
+        "target_max": 176.5,
+        "optimal_range": [
+          62.2,
+          171.5
+        ]
+      },
+      "spine_tilt": {
+        "mean": 55.8,
+        "std": 27.8,
+        "target_min": 3.6,
+        "target_max": 91.9,
+        "optimal_range": [
+          8.6,
+          86.9
+        ]
+      },
+      "elbow_asymmetry": {
+        "mean": 36.5,
+        "std": 44.6,
+        "target_min": 0.0,
+        "target_max": 118.3,
+        "optimal_range": [
+          2.7,
+          113.3
+        ]
+      },
+      "shoulder_asymmetry": {
+        "mean": 24.3,
+        "std": 27.8,
+        "target_min": 0.0,
+        "target_max": 66.2,
+        "optimal_range": [
+          2.2,
+          61.2
+        ]
+      },
+      "hip_asymmetry": {
+        "mean": 14.1,
+        "std": 15.6,
+        "target_min": 0.0,
+        "target_max": 36.7,
+        "optimal_range": [
+          1.1,
+          31.7
+        ]
+      },
+      "knee_asymmetry": {
+        "mean": 16.7,
+        "std": 25.6,
+        "target_min": 0.0,
+        "target_max": 51.1,
+        "optimal_range": [
+          0.7,
+          46.1
+        ]
+      }
+    }
+  }
+}
