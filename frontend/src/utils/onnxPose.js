@@ -5,9 +5,15 @@
 
 import * as ort from 'onnxruntime-web';
 
-// Configure ONNX Runtime WebAssembly environment
-ort.env.wasm.numThreads = 2;
-ort.env.wasm.simd = true;
+// Configure ONNX Runtime WebAssembly environment safely
+if (typeof window !== 'undefined') {
+  // If SharedArrayBuffer is not supported by the browser context, fall back to 1 thread
+  const hasSharedArrayBuffer = typeof SharedArrayBuffer !== 'undefined';
+  ort.env.wasm.numThreads = hasSharedArrayBuffer ? 2 : 1;
+  ort.env.wasm.simd = true;
+  // Point to public wasm location
+  ort.env.wasm.wasmPaths = '/';
+}
 
 let session = null;
 let isInitializing = false;
@@ -15,6 +21,7 @@ let preprocessCanvas = null;
 let preprocessCtx = null;
 
 const INPUT_SIZE = 256;
+const CONF_THRESHOLD = 0.15; // Robust detection threshold
 
 export async function initYoloPoseModel(modelUrl = '/models/yolo26n-pose.onnx') {
   if (session) return session;
@@ -32,9 +39,10 @@ export async function initYoloPoseModel(modelUrl = '/models/yolo26n-pose.onnx') 
       executionProviders: ['wasm'],
       graphOptimizationLevel: 'all'
     });
-    console.log('[YOLO26-Pose] Model initialized successfully!');
+    console.log('[YOLO26-Pose] Model initialized successfully! Input:', session.inputNames, 'Output:', session.outputNames);
   } catch (err) {
-    console.warn('[YOLO26-Pose] WebAssembly session init fallback:', err);
+    console.error('[YOLO26-Pose] ONNX Session Init Error:', err);
+    throw err;
   } finally {
     isInitializing = false;
   }
@@ -92,17 +100,17 @@ export async function detectPoseKeypoints(sourceElement, destWidth, destHeight) 
     const inputTensor = preprocessFrame(sourceElement);
     const feeds = { [session.inputNames[0]]: inputTensor };
     const results = await session.run(feeds);
-    const outputTensor = results[session.outputNames[0]]; // Shape: [1, 300, 57] or [1, 56, 1344]
+    const outputTensor = results[session.outputNames[0]]; // Shape: [1, 300, 57]
 
     const latencyMs = Math.round(performance.now() - startTime);
-    const parsedKeypoints = parseYoloOutput(outputTensor, destWidth, destHeight);
+    const parsed = parseYoloOutput(outputTensor, destWidth, destHeight);
 
     return {
-      keypoints: parsedKeypoints.keypoints,
-      confidence: parsedKeypoints.confidence,
-      box: parsedKeypoints.box,
+      keypoints: parsed.keypoints,
+      confidence: parsed.confidence,
+      box: parsed.box,
       latencyMs,
-      detected: parsedKeypoints.detected
+      detected: parsed.detected
     };
   } catch (err) {
     console.error('[YOLO26-Pose] Detection error:', err);
@@ -111,7 +119,7 @@ export async function detectPoseKeypoints(sourceElement, destWidth, destHeight) 
 }
 
 /**
- * Parses YOLO26-Pose output tensor format.
+ * Parses YOLO26-Pose output tensor format [1, 300, 57].
  */
 function parseYoloOutput(outputTensor, destWidth, destHeight) {
   const data = outputTensor.data;
@@ -121,35 +129,37 @@ function parseYoloOutput(outputTensor, destWidth, destHeight) {
   let bestKpts = null;
   let bestBox = null;
 
-  if (dims.length === 3 && dims[1] === 300 && dims[2] >= 56) {
-    // Shape: [1, 300, 57] - End2End format
+  if (dims.length === 3 && dims[1] === 300 && dims[2] >= 57) {
     const numDetections = dims[1];
     const featDim = dims[2];
+
+    const scaleX = destWidth / INPUT_SIZE;
+    const scaleY = destHeight / INPUT_SIZE;
 
     for (let d = 0; d < numDetections; d++) {
       const offset = d * featDim;
       const score = data[offset + 4]; // Box score or person confidence
 
-      if (score > 0.25 && score > bestConf) {
+      if (score >= CONF_THRESHOLD && score > bestConf) {
         bestConf = score;
-        const cx = data[offset];
-        const cy = data[offset + 1];
-        const w = data[offset + 2];
-        const h = data[offset + 3];
+        const x1 = data[offset];
+        const y1 = data[offset + 1];
+        const x2 = data[offset + 2];
+        const y2 = data[offset + 3];
 
         bestBox = [
-          (cx - w / 2) * (destWidth / INPUT_SIZE),
-          (cy - h / 2) * (destHeight / INPUT_SIZE),
-          w * (destWidth / INPUT_SIZE),
-          h * (destHeight / INPUT_SIZE)
+          x1 * scaleX,
+          y1 * scaleY,
+          (x2 - x1) * scaleX,
+          (y2 - y1) * scaleY
         ];
 
         const kpts = [];
-        // 17 keypoints starting at index 5 or 6 (each has 3 values: x, y, conf)
-        const kpOffset = featDim >= 57 ? offset + 6 : offset + 5;
+        // 17 keypoints starting at index 6 (each has 3 values: x, y, conf)
+        const kpOffset = offset + 6;
         for (let k = 0; k < 17; k++) {
-          const kx = data[kpOffset + k * 3] * (destWidth / INPUT_SIZE);
-          const ky = data[kpOffset + k * 3 + 1] * (destHeight / INPUT_SIZE);
+          const kx = data[kpOffset + k * 3] * scaleX;
+          const ky = data[kpOffset + k * 3 + 1] * scaleY;
           const kc = data[kpOffset + k * 3 + 2];
           kpts.push([kx, ky, kc]);
         }
@@ -158,9 +168,7 @@ function parseYoloOutput(outputTensor, destWidth, destHeight) {
     }
   }
 
-  // Fallback: If score extraction on single person, compute mean keypoint confidence
   if (!bestKpts) {
-    // Generate default/center detection if person was detected with lower threshold
     return {
       keypoints: [],
       confidence: 0,
@@ -174,6 +182,6 @@ function parseYoloOutput(outputTensor, destWidth, destHeight) {
     keypoints: bestKpts,
     confidence: meanConf,
     box: bestBox,
-    detected: meanConf > 0.25
+    detected: meanConf >= 0.15
   };
 }
