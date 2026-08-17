@@ -14,17 +14,30 @@ Memory-Safe Architecture:
 
 import os
 import gc
+import sys
 import json
 import random
 import time
-import psutil
-import cv2
-import numpy as np
-import pandas as pd
 from pathlib import Path
-from tqdm import tqdm
-from ultralytics import YOLO
-import torch
+
+# Provide clear diagnostic if executed with unconfigured Python interpreter
+try:
+    import psutil
+    import cv2
+    import numpy as np
+    import pandas as pd
+    from tqdm import tqdm
+    from ultralytics import YOLO
+    import torch
+except ImportError as err:
+    sys.stderr.write(
+        f"\n[Environment Error] Missing required package: {err}\n"
+        "Please ensure the 'lerobot' conda environment is activated:\n"
+        "  conda activate lerobot\n"
+        "or run using:\n"
+        "  /home/intralab/miniforge3/envs/lerobot/bin/python " + sys.argv[0] + "\n\n"
+    )
+    sys.exit(1)
 
 # COCO 17 Keypoints connections for skeleton rendering
 COCO_SKELETON = [
@@ -174,14 +187,14 @@ def run_extraction(manifest_path="data/manifest.csv",
                     "filepath": fp,
                     "pose": rec["pose"],
                     "label": rec["label"],
-                    "step_number": int(rec["step_number"]),
-                    "mistake_type_raw": str(rec["mistake_type_raw"]),
-                    "mistake_type_normalized": str(rec["mistake_type_normalized"]),
+                    "step_number": int(rec["step_number"]) if pd.notna(rec.get("step_number")) else 1,
+                    "mistake_type_raw": str(rec["mistake_type_raw"]) if pd.notna(rec.get("mistake_type_raw")) else "None",
+                    "mistake_type_normalized": str(rec["mistake_type_normalized"]) if pd.notna(rec.get("mistake_type_normalized")) else "None",
                     "detected": False,
                     "best_rotation": 0,
                     "mean_conf": 0.0,
                     "min_conf": 0.0,
-                    "keypoints": [[0.0, 0.0, 0.0]] * 17
+                    "keypoints": [[0.0, 0.0, 0.0] for _ in range(17)]
                 }
                 pbar.update(1)
                 processed_since_checkpoint += 1
@@ -220,17 +233,27 @@ def run_extraction(manifest_path="data/manifest.csv",
             
             for rot_idx, (p_res, (_, _, _, rot_deg)) in enumerate(zip(img_preds, img_metas)):
                 if p_res.keypoints is not None and len(p_res.keypoints.data) > 0:
-                    all_kpts = p_res.keypoints.data.cpu().numpy() # shape: (N, 17, 3)
-                    mean_confs = all_kpts[:, :, 2].mean(axis=1)
-                    best_person_idx = int(np.argmax(mean_confs))
-                    kpts_rot = all_kpts[best_person_idx]
-                    mean_conf = float(mean_confs[best_person_idx])
+                    all_kpts = p_res.keypoints.data.cpu().numpy() # shape: (N, 17, 3) or (N, 17, 2)
                     
-                    if mean_conf > best_mean_conf:
-                        best_mean_conf = mean_conf
-                        best_rot = rot_deg
-                        best_kpts_orig = inverse_rotate_keypoints(kpts_rot, rot_deg, orig_w, orig_h)
-                        detected = True
+                    if all_kpts.ndim == 3 and all_kpts.shape[-1] >= 3:
+                        mean_confs = all_kpts[:, :, 2].mean(axis=1)
+                    elif hasattr(p_res.keypoints, 'conf') and p_res.keypoints.conf is not None:
+                        confs = p_res.keypoints.conf.cpu().numpy()
+                        mean_confs = confs.mean(axis=1)
+                        all_kpts = np.dstack([all_kpts[:, :, :2], confs])
+                    else:
+                        mean_confs = np.ones(len(all_kpts), dtype=np.float32)
+                        
+                    if len(mean_confs) > 0:
+                        best_person_idx = int(np.argmax(mean_confs))
+                        kpts_rot = all_kpts[best_person_idx]
+                        mean_conf = float(mean_confs[best_person_idx])
+                        
+                        if mean_conf > best_mean_conf:
+                            best_mean_conf = mean_conf
+                            best_rot = rot_deg
+                            best_kpts_orig = inverse_rotate_keypoints(kpts_rot, rot_deg, orig_w, orig_h)
+                            detected = True
                         
             min_conf = float(best_kpts_orig[:, 2].min()) if detected else 0.0
             mean_conf = float(best_kpts_orig[:, 2].mean()) if detected else 0.0
@@ -239,9 +262,9 @@ def run_extraction(manifest_path="data/manifest.csv",
                 "filepath": fp,
                 "pose": rec["pose"],
                 "label": rec["label"],
-                "step_number": int(rec["step_number"]),
-                "mistake_type_raw": str(rec["mistake_type_raw"]),
-                "mistake_type_normalized": str(rec["mistake_type_normalized"]),
+                "step_number": int(rec["step_number"]) if pd.notna(rec.get("step_number")) else 1,
+                "mistake_type_raw": str(rec["mistake_type_raw"]) if pd.notna(rec.get("mistake_type_raw")) else "None",
+                "mistake_type_normalized": str(rec["mistake_type_normalized"]) if pd.notna(rec.get("mistake_type_normalized")) else "None",
                 "detected": bool(detected),
                 "best_rotation": int(best_rot),
                 "mean_conf": float(mean_conf),
@@ -328,7 +351,7 @@ def run_extraction(manifest_path="data/manifest.csv",
     generate_spot_checks(results_dict)
     return df_out
 
-def generate_spot_checks(results_dict, output_dir="reports/spot_checks"):
+def generate_spot_checks(results_dict, output_dir="reports/spot_checks", tile_size=(360, 360)):
     """Generates visual inspection grids with skeleton overlays for all 10 poses."""
     os.makedirs(output_dir, exist_ok=True)
     print(f"\nGenerating visual spot-check skeleton grids in: {output_dir}...")
@@ -358,15 +381,20 @@ def generate_spot_checks(results_dict, output_dir="reports/spot_checks"):
                 continue
             kpts = np.array(it["keypoints"], dtype=np.float32)
             rot = it["best_rotation"]
-            tag = f"{it['label'].upper()} | {it['mistake_type_normalized']} (rot {rot}°)" if it["label"] == "wrong" else f"RIGHT (rot {rot}°)"
+            mistake_str = str(it.get("mistake_type_normalized", ""))
+            if mistake_str in ["nan", "None", ""]:
+                mistake_str = "Mistake"
+            tag = f"{it['label'].upper()} | {mistake_str} (rot {rot}°)" if it["label"] == "wrong" else f"RIGHT (rot {rot}°)"
             vis = draw_skeleton(img, kpts, title=tag)
-            drawn_imgs.append(vis)
+            # Uniformly resize tile to prevent dimension mismatch during np.hstack/np.vstack
+            vis_resized = cv2.resize(vis, tile_size, interpolation=cv2.INTER_AREA)
+            drawn_imgs.append(vis_resized)
             
         if not drawn_imgs:
             continue
             
         while len(drawn_imgs) < 8:
-            blank = np.zeros_like(drawn_imgs[0])
+            blank = np.zeros((tile_size[1], tile_size[0], 3), dtype=np.uint8)
             drawn_imgs.append(blank)
             
         row1 = np.hstack(drawn_imgs[:4])
@@ -410,3 +438,4 @@ if __name__ == "__main__":
         checkpoint_interval=args.checkpoint_interval,
         force_fresh=args.force_fresh
     )
+
