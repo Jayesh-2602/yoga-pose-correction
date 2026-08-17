@@ -1,0 +1,13 @@
+{
+  "include": [
+    "scripts",
+    "src"
+  ],
+  "extraPaths": [
+    "/home/intralab/miniforge3/envs/lerobot/lib/python3.12/site-packages",
+    "."
+  ],
+  "venvPath": "/home/intralab/miniforge3/envs",
+  "venv": "lerobot",
+  "reportMissingImports": false
+}
